@@ -1,0 +1,7 @@
+import React,{useMemo,useState} from 'react';
+import {ScrollView,Text,TextInput,StyleSheet} from 'react-native';
+import {Card,Heading} from '../components/UI';
+import {doctors} from '../data/doctors';
+import {colors} from '../theme';
+export default function DoctorsScreen({navigation}){const[query,setQuery]=useState('');const filtered=useMemo(()=>doctors.filter(d=>(d.name+d.specialty).toLowerCase().includes(query.toLowerCase())),[query]);return <ScrollView style={s.page} contentContainerStyle={s.content}><Heading title="Find a doctor" subtitle="Browse specialists and choose the right care."/><TextInput style={s.search} value={query} onChangeText={setQuery} placeholder="Search name or specialty"/>{filtered.map(d=><Card key={d.id}><Text style={s.name}>{d.name}</Text><Text style={s.specialty}>{d.specialty} · {d.experience}</Text><Text style={s.meta}>★ {d.rating} Consultation: {d.fee}</Text><Text style={s.link} onPress={()=>navigation.navigate('Appointments',{doctor:d.name})}>Book appointment →</Text></Card>)}{!filtered.length?<Text style={s.empty}>No doctors match your search.</Text>:null}</ScrollView>}
+const s=StyleSheet.create({page:{flex:1,backgroundColor:colors.background},content:{padding:20},search:{backgroundColor:'#fff',borderColor:colors.border,borderWidth:1,borderRadius:12,padding:14,marginBottom:16},name:{color:colors.dark,fontSize:17,fontWeight:'800'},specialty:{color:colors.muted,marginTop:5},meta:{color:colors.success,marginTop:10},link:{color:colors.primary,fontWeight:'700',marginTop:13},empty:{color:colors.muted}});
