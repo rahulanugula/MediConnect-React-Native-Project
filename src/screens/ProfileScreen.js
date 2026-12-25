@@ -1,0 +1,6 @@
+import React from 'react';
+import {Alert,ScrollView,Text,StyleSheet} from 'react-native';
+import {Button,Card,Heading} from '../components/UI';
+import {colors} from '../theme';
+export default function ProfileScreen({navigation}){return <ScrollView style={s.page} contentContainerStyle={s.content}><Heading title="Your profile" subtitle="Manage your MediConnect account."/><Card><Text style={s.avatar}>👤</Text><Text style={s.name}>MediConnect User</Text><Text style={s.meta}>Demo patient account</Text></Card><Button title="Sign out" secondary onPress={()=>Alert.alert('Sign out','Return to the login screen?',[{text:'Cancel'},{text:'Sign out',onPress:()=>navigation.getParent()?.getParent()?.replace('Login')}])}/></ScrollView>}
+const s=StyleSheet.create({page:{flex:1,backgroundColor:colors.background},content:{padding:20},avatar:{fontSize:40,textAlign:'center'},name:{textAlign:'center',color:colors.dark,fontSize:18,fontWeight:'800',marginTop:10},meta:{textAlign:'center',color:colors.muted,marginTop:5}});
