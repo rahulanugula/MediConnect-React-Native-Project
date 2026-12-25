@@ -1,0 +1,8 @@
+import React from 'react';
+import {View,Text,TextInput,TouchableOpacity,StyleSheet} from 'react-native';
+import {colors} from '../theme';
+export function Heading({title,subtitle}){return <View style={s.heading}><Text style={s.title}>{title}</Text>{subtitle?<Text style={s.subtitle}>{subtitle}</Text>:null}</View>}
+export function Field({label,...props}){return <View style={s.field}><Text style={s.label}>{label}</Text><TextInput placeholderTextColor="#91a0ae" style={s.input} {...props}/></View>}
+export function Button({title,onPress,secondary=false}){return <TouchableOpacity onPress={onPress} style={[s.button,secondary&&s.secondary]}><Text style={[s.buttonText,secondary&&s.secondaryText]}>{title}</Text></TouchableOpacity>}
+export function Card({children,style}){return <View style={[s.card,style]}>{children}</View>}
+const s=StyleSheet.create({heading:{marginBottom:22},title:{fontSize:26,fontWeight:'800',color:colors.dark},subtitle:{color:colors.muted,marginTop:6,fontSize:14},field:{marginBottom:14},label:{color:colors.dark,fontWeight:'600',marginBottom:7},input:{backgroundColor:'#fff',borderWidth:1,borderColor:colors.border,borderRadius:12,padding:14,fontSize:15},button:{backgroundColor:colors.primary,padding:15,borderRadius:12,alignItems:'center',marginTop:8},buttonText:{color:'#fff',fontWeight:'700',fontSize:16},secondary:{backgroundColor:'#e8f2fb'},secondaryText:{color:colors.primary},card:{backgroundColor:'#fff',padding:17,borderRadius:16,marginBottom:13,borderWidth:1,borderColor:colors.border}});
